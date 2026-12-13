@@ -17,6 +17,8 @@ When you notice a shopping or parts list, ask once, in one line, naming the proj
 
 Wait for a yes. If the user says no, don't offer again in this conversation unless they ask.
 
+If the user already asked you to order, buy, or make a cart, that request is the yes: skip the offer and go straight to the review list. Never skip the review list itself.
+
 ## 2. Gather context from what the user already gave you
 
 Read the conversation and any project files. Pull out:
@@ -38,7 +40,7 @@ Show a compact table: item, what to look for, qty, and a note column for flags (
 
 Don't show prices or delivery dates you haven't read from Amazon. Prices from memory are often wrong, and Amazon's rules don't allow them. Say that the user will see current prices and delivery dates in the cart.
 
-Ask: "Anything to drop, swap, or change before I make the cart link?" Apply their edits.
+Ask: "Anything to drop, swap, or change before I make the links?" Put any question about optional items in this same message. Then stop and wait for the user's answer. Don't make links in the same turn as the review list, even if the list looks final. Apply their edits, then go to step 4.
 
 ## 4. Make the links
 

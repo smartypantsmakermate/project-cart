@@ -1,7 +1,7 @@
 {
   "name": "project-cart",
   "displayName": "Project Cart",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Turns the shopping list in your chat or project into an Amazon cart you review before you buy.",
   "author": {
     "name": "Project Cart",
