@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Cart: from plan to cart, with Claude</title>
+<meta name="description" content="Project Cart is a Claude plugin that turns the parts list in your project into a shopping cart you review before buying.">
+<style>
+  :root { --ink:#1d1f23; --muted:#5b6070; --line:#e4e6ea; --accent:#2f6fde; --bg:#fbfbfa; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); }
+  .wrap { max-width:760px; margin:0 auto; padding:0 24px; }
+  header { padding:56px 0 24px; }
+  .brand { font-weight:700; letter-spacing:-.01em; color:var(--accent); }
+  h1 { font-size:40px; line-height:1.15; letter-spacing:-.02em; margin:12px 0 16px; }
+  h2 { font-size:24px; margin:48px 0 12px; letter-spacing:-.01em; }
+  p.lead { font-size:20px; color:var(--muted); margin:0; }
+  ol.steps { padding-left:22px; } ol.steps li { margin:8px 0; }
+  table { width:100%; border-collapse:collapse; font-size:15px; margin:12px 0; background:#fff; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:600; }
+  .note { background:#fff; border:1px solid var(--line); border-radius:10px; padding:16px 18px; }
+  .badge { display:inline-block; font-size:13px; padding:2px 10px; border-radius:99px; background:#eaf1fd; color:var(--accent); font-weight:600; }
+  footer { margin:64px 0 40px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font-size:14px; }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">Project Cart</div>
+  <h1>From project plan to shopping cart, without retyping a parts list.</h1>
+  <p class="lead">Project Cart is a plugin for Claude. When you plan a build, a gift or a move with Claude, it collects what you need into one cart you review on Amazon before you buy.</p>
+  <p><span class="badge">In development: launching early 2027</span></p>
+</header>
+
+<h2>How it works</h2>
+<ol class="steps">
+  <li><strong>It notices a shopping list</strong> in your chat or project and asks: "Want me to put these items in a cart for you to review?" Nothing happens without a yes.</li>
+  <li><strong>It reads the context you already gave Claude:</strong> quantities, what you already own, which items are optional, when you need things by and any shipping notes.</li>
+  <li><strong>You review one list.</strong> Drop items, swap them or change quantities.</li>
+  <li><strong>You get one link</strong> that opens your Amazon cart with everything in it. You choose the address and delivery speed and check out yourself. Project Cart never logs in to your account and never places orders.</li>
+</ol>
+
+<h2>Example: a weekend electronics build</h2>
+<p>A maker planning three small gadgets as holiday gifts had a parts list in their Claude project. Project Cart would turn it into:</p>
+<table>
+  <tr><th>Item</th><th>Qty</th><th>Note</th></tr>
+  <tr><td>N20 6V gear motors</td><td>5</td><td></td></tr>
+  <tr><td>3.7V 500 mAh LiPo batteries</td><td>4</td><td>Order first: can ship slowly</td></tr>
+  <tr><td>TP4056 USB-C charger modules</td><td>5</td><td>Check arrival date</td></tr>
+  <tr><td>Mini slide switches, push buttons</td><td>5 each</td><td></td></tr>
+  <tr><td>Spring kit, braided line, foam, straps</td><td>1 each</td><td></td></tr>
+  <tr><td>One-way bearings</td><td>4</td><td>Optional: asks first</td></tr>
+  <tr><td>Screws, wire, filament</td><td>-</td><td>Skipped: already on hand</td></tr>
+</table>
+<p>Then it flags anything at risk of missing the build date, and hands over the cart link.</p>
+
+<h2>Why it's different</h2>
+<ul>
+  <li><strong>Uses the context you already have.</strong> Your plan, dates and constraints are in the conversation, so you don't have to search for each part again.</li>
+  <li><strong>You stay in control.</strong> It suggests and you decide. Checkout always happens on Amazon, by you.</li>
+  <li><strong>No account access.</strong> No passwords, no browser automation, no stored payment details.</li>
+</ul>
+
+<h2>Affiliate disclosure</h2>
+<div class="note">
+  <p style="margin:0">As an Amazon Associate I earn from qualifying purchases. Links that Project Cart creates may include an affiliate tag. This doesn't change the price you pay.</p>
+</div>
+
+<h2>Privacy</h2>
+<p>Project Cart reads only the conversation or project you're using it in, and only to build your list. It doesn't store your conversations, ask for your Amazon login or collect your address or payment details. Amazon handles your cart and checkout under <a href="https://www.amazon.com/privacy">its own privacy notice</a>. Amazon and third parties may use cookies when you follow a link to Amazon.</p>
+
+<h2>Contact</h2>
+<p>Questions or early-access requests: <a href="mailto:CONTACT_EMAIL">CONTACT_EMAIL</a></p>
+
+<footer>
+  © 2026 Project Cart. Not affiliated with or endorsed by Amazon or Anthropic. Amazon and the Amazon logo are trademarks of Amazon.com, Inc. or its affiliates. Claude is a trademark of Anthropic.
+</footer>
+</div>
+</body>
+</html>
