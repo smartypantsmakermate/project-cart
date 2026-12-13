@@ -28,6 +28,8 @@ Read the conversation and any project files. Pull out:
 - **Shipping notes:** Prime or fast shipping, avoid overseas sellers, items known to ship slowly (for example lithium batteries), a surprise gift that shouldn't arrive where the recipient will see it.
 - **Ship-to:** if the user mentions where it should go, remind them to pick that address at checkout. Never ask them to type an address, and never store one.
 
+- **Pieces vs packs:** quantities in a parts list are usually pieces. Small parts (switches, buttons, modules, screws) mostly sell in multipacks, so tell the user one pack may cover several pieces, and keep the cart quantity at 1 pack unless they pick a single-unit listing.
+
 Don't invent constraints. If the need-by date isn't clear and it matters, ask one short question.
 
 ## 3. Show one review list
@@ -46,7 +48,7 @@ If you can run code, write the reviewed list to a JSON file and run:
 python3 ${CLAUDE_PLUGIN_ROOT}/skills/project-cart/scripts/cart_link.py items.json
 ```
 
-Each item has `name` and `qty`, plus either `asin` (a 10-character Amazon product ID, or an Amazon product URL the user gave) or `search` (the phrase to search for). Only use an ASIN that came from the user, the project, or an Amazon page you actually read. Never guess one.
+The file can be a plain list of items or `{"items": [...]}`. Each item has `name` and `qty`, plus either `asin` (a 10-character Amazon product ID, or an Amazon product URL the user gave) or `search` (the phrase to search for). Only use an ASIN that came from the user, the project, or an Amazon page you actually read. Never guess one.
 
 If you can't run code, build the links yourself:
 

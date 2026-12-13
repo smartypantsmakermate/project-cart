@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build Amazon links for a reviewed Project Cart list.
 
-Input: a JSON file (or stdin) shaped like
+Input: a JSON file (or stdin): a list of items, or an object shaped like
   {
     "items": [
       {"name": "N20 gear motor", "qty": 5, "asin": "B0XXXXXXXX"},
@@ -66,7 +66,8 @@ def cart_url(entries, tag):
 
 def build(data, tag=AFFILIATE_TAG):
     out_items, cart_entries, problems = [], [], []
-    for raw in data.get("items", []):
+    items = data if isinstance(data, list) else data.get("items", [])
+    for raw in items:
         name = (raw.get("name") or "").strip()
         try:
             qty = max(1, int(raw.get("qty", 1)))
