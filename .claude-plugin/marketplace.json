@@ -1,0 +1,16 @@
+{
+  "name": "project-cart",
+  "description": "Project Cart: turn a project's shopping list into an Amazon cart you review.",
+  "owner": {
+    "name": "Project Cart",
+    "email": "projectcart.help@gmail.com"
+  },
+  "plugins": [
+    {
+      "name": "project-cart",
+      "source": "./plugin",
+      "description": "Turns the shopping list in your chat or project into an Amazon cart you review before you buy.",
+      "category": "shopping"
+    }
+  ]
+}
