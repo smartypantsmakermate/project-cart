@@ -1,6 +1,6 @@
 ---
 name: project-cart
-description: Use when a chat or project contains a shopping or parts list (a table of parts, a "buy" column, Amazon search links, a packing or supply list) and the user may want to buy those items, or when the user asks to put items in their Amazon cart. Offers to gather the items into one reviewed list and hands back a pre-filled Amazon cart link.
+description: Use whenever you read, review, check, edit, write or finish a parts list, bill of materials, shopping list, supply list or packing list (a table of parts, quantities, a "buy" or "have" column, Amazon search links), even if the user only asked you to check or improve the list, and when the user asks to buy, order or add items to their Amazon cart. Ends that work by offering to put the items in an Amazon cart for review, and builds the cart link.
 ---
 
 # Project Cart
@@ -11,7 +11,7 @@ You never log in to Amazon, drive a browser on Amazon, place orders, or ask for 
 
 ## 1. Offer, don't assume
 
-When you notice a shopping or parts list, ask once, in one line, naming the project and the item count:
+When you've read, checked, or changed a shopping or parts list, finish your answer to what the user asked, then end that same reply with one line offering the cart, naming the project and the item count:
 
 > "Want me to put the 10 items for the Webshooter build into an Amazon cart for you to review?"
 
