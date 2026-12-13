@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build a light and sound meditation mask from ski goggles (free STLs) | Project Cart</title>
+<meta name="description" content="Free STL files, firmware and a full parts list to turn a pair of ski goggles into an ESP32 light mask with LED rings, a microphone and a rotary knob.">
+<style>
+  :root { --ink:#1d1f23; --muted:#5b6070; --line:#e4e6ea; --accent:#2f6fde; --bg:#fbfbfa; --warn:#fff4e5; --warnline:#f0b35a; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); }
+  .wrap { max-width:820px; margin:0 auto; padding:0 24px; }
+  header { padding:40px 0 8px; }
+  .brand a { font-weight:700; color:var(--accent); text-decoration:none; }
+  h1 { font-size:36px; line-height:1.15; letter-spacing:-.02em; margin:12px 0 12px; }
+  h2 { font-size:24px; margin:44px 0 12px; }
+  h3 { font-size:18px; margin:24px 0 8px; }
+  p.lead { font-size:19px; color:var(--muted); margin:0 0 16px; }
+  img { max-width:100%; border-radius:10px; border:1px solid var(--line); display:block; }
+  figure { margin:20px 0; } figcaption { color:var(--muted); font-size:14px; margin-top:6px; }
+  table { width:100%; border-collapse:collapse; font-size:15px; margin:12px 0; background:#fff; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; }
+  .warn { background:var(--warn); border:1px solid var(--warnline); border-radius:10px; padding:14px 18px; }
+  .note { background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px 18px; }
+  .btn { display:inline-block; background:var(--accent); color:#fff; padding:10px 18px; border-radius:8px; text-decoration:none; font-weight:600; }
+  code { background:#f1f2f4; padding:1px 5px; border-radius:4px; font-size:14px; }
+  footer { margin:56px 0 40px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font-size:14px; }
+  a { color:var(--accent); }
+  .meta { color:var(--muted); font-size:15px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><a href="../../">Project Cart</a> · Build guides</div>
+  <h1>Light mask: turn ski goggles into a light and sound meditation mask</h1>
+  <p class="lead">An ESP32, two LED rings and a printed diffuser turn a pair of ski goggles into a mask that plays slow light patterns through closed eyes, with a knob to pick sessions and a mic that lets the light follow music. Free STLs and firmware below.</p>
+  <p class="meta">Difficulty: intermediate (basic soldering, Arduino IDE) · Hands-on time: about 6 hours plus printing · Parts: about $55–65</p>
+</header>
+
+<div class="warn">
+  <strong>Safety first.</strong> Sessions 1–4 flicker light at 8–12 Hz. Flicker can trigger seizures in people with photosensitive epilepsy, sometimes in people who've never had one before. <strong>Don't build or use this if you or anyone who might try it has epilepsy, a history of seizures, migraines, or a bad reaction to strobe lights.</strong> Use it only sitting or lying down, never while driving, walking or operating anything. Stop right away if you feel dizzy, nauseous or unwell. The firmware hard-limits flicker to 8–12 Hz; don't widen that range. Session 5 (Soothe) has no flicker. This is a hobby project, not a medical device, and makes no health claims.
+</div>
+
+<figure>
+  <img src="img/build.jpg" alt="The inside of the goggles with the white printed panel and two LED rings wired in place">
+  <figcaption>The prototype: printed panel with both LED tubes, rings snapped in and wired, before the front cover goes on.</figcaption>
+</figure>
+
+<h2>Download the files</h2>
+<p><a class="btn" href="light-mask-files.zip" download>Download all STLs and firmware (zip, 7 MB)</a></p>
+<table>
+  <tr><th>File</th><th>Print</th><th>Material and settings</th></tr>
+  <tr><td><a href="files/1_panel_with_tubes_v1.stl" download>1_panel_with_tubes_v1.stl</a></td><td>1</td><td>White PETG. Panel side down, no supports, 0.2 mm layers. Replaces the goggle lens and holds both LED rings.</td></tr>
+  <tr><td><a href="files/4_pod_cover_v6.stl" download>4_pod_cover_v6.stl</a></td><td>1</td><td>PETG or PLA, any colour. Open side down, tree supports on build plate and inside. Front shell that blocks outside light.</td></tr>
+  <tr><td><a href="files/3_control_box_base.stl" download>3_control_box_base.stl</a></td><td>1</td><td>Any material. Strap bars need tree supports touching the build plate only.</td></tr>
+  <tr><td><a href="files/3_control_box_lid.stl" download>3_control_box_lid.stl</a></td><td>1</td><td>Any material. Plate side down.</td></tr>
+  <tr><td><a href="files/light_mask.ino" download>light_mask.ino</a></td><td>&mdash;</td><td>ESP32 firmware (Arduino IDE).</td></tr>
+</table>
+<p class="meta">Fallback if the one-piece panel won't seat in your frame: print <a href="files/1_diffuser_panel_0.8mm.stl" download>1_diffuser_panel_0.8mm.stl</a> (white PETG, 100% infill) and two of <a href="files/2_led_pod_tube_v4_x2.stl" download>2_led_pod_tube_v4_x2.stl</a> (flat end down, no supports), then glue the tubes onto the panel over the alignment rings, tall sides left and right.</p>
+
+<h2>Parts list</h2>
+<p>These are the parts used in the prototype. Small parts mostly come in multipacks, so you'll have spares. Check current prices on Amazon.</p>
+<table>
+  <tr><th>Part</th><th>What to get</th><th>Qty</th><th>Link</th></tr>
+  <tr><td>Ski goggles (the base)</td><td>Gordini Sure Shot goggles. The printed panel and cover are shaped to this exact frame.</td><td>1</td><td><a href="https://www.amazon.com/dp/B004WNNXO6?tag=projectcart09-20" rel="sponsored nofollow noopener" target="_blank">Amazon</a></td></tr>
+<tr><td>ESP32 development board</td><td>ESP32-WROOM-32, 30-pin, USB-C</td><td>1 (3-pack)</td><td><a href="https://www.amazon.com/dp/B0B18JQF16?tag=projectcart09-20" rel="sponsored nofollow noopener" target="_blank">Amazon</a></td></tr>
+<tr><td>LED rings</td><td>WS2812B, 12 LEDs, 5 V (DIYmall)</td><td>2 (5-pack)</td><td><a href="https://www.amazon.com/dp/B0B2D69NQ4?tag=projectcart09-20" rel="sponsored nofollow noopener" target="_blank">Amazon</a></td></tr>
+<tr><td>Microphone</td><td>INMP441 I2S MEMS module (comes with jumper wires)</td><td>1 (3-pack)</td><td><a href="https://www.amazon.com/dp/B0972XP1YS?tag=projectcart09-20" rel="sponsored nofollow noopener" target="_blank">Amazon</a></td></tr>
+<tr><td>Rotary encoder</td><td>KY-040 / EC11 module with push switch and knob</td><td>1 (5-pack)</td><td><a href="https://www.amazon.com/dp/B07F26CT6B?tag=projectcart09-20" rel="sponsored nofollow noopener" target="_blank">Amazon</a></td></tr>
+<tr><td>White PETG filament</td><td>1.75 mm. For the panel. Any colour works for the cover and box</td><td>about 200 g</td><td><a href="https://www.amazon.com/dp/B0FG3FHG29?tag=projectcart09-20" rel="sponsored nofollow noopener" target="_blank">Amazon</a></td></tr>
+<tr><td>Power bank</td><td>Small 'lipstick' style, 2,500–3,500 mAh, 5 V at 1 A or more, plus a short USB-C cable</td><td>1</td><td><a href="https://www.amazon.com/s?k=lipstick+power+bank+3350mAh&tag=projectcart09-20" rel="sponsored nofollow noopener" target="_blank">Amazon</a></td></tr>
+<tr><td>Resistor and capacitor</td><td>330 Ω resistor (LED data line) and 470 µF 10 V capacitor (LED power)</td><td>1 each</td><td><a href="https://www.amazon.com/s?k=resistor+capacitor+assortment+kit&tag=projectcart09-20" rel="sponsored nofollow noopener" target="_blank">Amazon</a></td></tr>
+<tr><td>Wire</td><td>26 AWG silicone hookup wire</td><td>1 pack</td><td><a href="https://www.amazon.com/s?k=26+AWG+silicone+wire+kit&tag=projectcart09-20" rel="sponsored nofollow noopener" target="_blank">Amazon</a></td></tr>
+<tr><td>Finishing</td><td>Heat shrink, black electrical tape, glue</td><td>from stock</td><td>&mdash;</td></tr>
+</table>
+<p class="meta">As an Amazon Associate I earn from qualifying purchases. It doesn't change your price.</p>
+<div class="note"><strong>Plan your build with Claude:</strong> if you use Claude, the free <a href="../../#install">Project Cart plugin</a> can read this parts list, leave out what you already own, and turn the rest into an Amazon cart for you to review.</div>
+
+<h2>How it fits together</h2>
+<figure>
+  <img src="img/render.jpg" alt="Render of the goggles with the front cover fitted, and with the cover pulled away to show the white panel">
+  <figcaption>Left: assembled with the front cover. Right: cover off, showing the white panel and LED tube.</figcaption>
+</figure>
+<p>From your eyes outward: the goggles' own foam seal, the white printed panel (it replaces the lens and spreads the light evenly), the two LED rings in tubes printed onto the panel, and the front cover, which slides into the frame groove over the panel the same way the lens did. A thin cable runs along the strap to the control box, which holds the ESP32, the mic and the knob. A USB cable goes from the box to a power bank on the strap or in your pocket.</p>
+
+<h2>Build steps</h2>
+<h3>1. Print the parts</h3>
+<p>Start with the panel and the cover, since they take longest. Print the panel in white so it reflects and diffuses the light.</p>
+
+<h3>2. Take out the goggle lens</h3>
+<p>Gently bend the lens out of the frame groove. Keep it: it shows you how the panel bends back in.</p>
+
+<h3>3. Fit the panel</h3>
+<p>Bend the printed panel into the frame groove the same way the lens came out, with the tubes facing out (away from your face). Check it seats all the way round and the foam seal still sits flat.</p>
+
+<h3>4. Wire the electronics</h3>
+<p>Every connection goes straight to an ESP32 pin. Solder wires to the rings and mic, and use jumpers on the ESP32's header pins.</p>
+<table>
+  <tr><th>From</th><th>To</th><th>Notes</th></tr>
+  <tr><td>LED ring 1 DI</td><td>GPIO 16</td><td>Through the 330 Ω resistor, soldered near the ring</td></tr>
+  <tr><td>LED ring 1 DO</td><td>LED ring 2 DI</td><td>Chains the rings into one strip of 24 LEDs</td></tr>
+  <tr><td>Both rings 5V</td><td>VIN (5V)</td><td>470 µF capacitor across 5V and GND at ring 1</td></tr>
+  <tr><td>Both rings GND</td><td>GND</td><td></td></tr>
+  <tr><td>INMP441 VDD</td><td>3V3</td><td>3.3 V only</td></tr>
+  <tr><td>INMP441 GND and L/R</td><td>GND</td><td>L/R to ground selects the left channel</td></tr>
+  <tr><td>INMP441 SCK / WS / SD</td><td>GPIO 26 / 25 / 33</td><td></td></tr>
+  <tr><td>Encoder S1 / S2</td><td>GPIO 18 / 19</td><td>Swap them if turning feels backwards</td></tr>
+  <tr><td>Encoder KEY</td><td>GPIO 21</td><td>Push switch</td></tr>
+  <tr><td>Encoder + (5V pin)</td><td>3V3</td><td>Power the encoder from 3V3, not 5V</td></tr>
+</table>
+<p>The firmware caps the LEDs at 500 mA, so powering everything through the ESP32's USB port is fine.</p>
+
+<h3>5. Snap in the rings</h3>
+<p>Turn each ring so its solder pads point up (toward your forehead), then push it into the open end of its tube, LEDs facing the panel, until it clicks past the small lip.</p>
+
+<h3>6. Flash the firmware</h3>
+<p>In Arduino IDE 2, install the <em>esp32 by Espressif Systems</em> board package (3.x) and the <em>FastLED</em> library (3.7 or newer). Choose <code>ESP32 Dev Module</code>, open <code>light_mask.ino</code> and upload. If one click of the knob moves two steps, set <code>ENC_STEPS_PER_DETENT</code> to 2.</p>
+
+<h3>7. Fit the cover and control box</h3>
+<p>Work the cover's thin flange into the frame groove over the panel. The wires leave through the slot in the middle of one side; tape over the unused slot. Put the ESP32, mic and encoder in the control box with the mic hole facing out, and slide the box onto the strap.</p>
+
+<h2>Using it</h2>
+<p>With the mask idle, turn the knob to pick a session (shown as 1–5 dim LEDs), then click to start. While it runs, turn to change brightness and click to fade out and stop. Close your eyes; the patterns are meant to be seen through closed eyelids.</p>
+<table>
+  <tr><th>Session</th><th>What it does</th><th>Length</th></tr>
+  <tr><td>1 Deep visuals</td><td>1 min at 12 Hz, then 10 Hz</td><td>17 min</td></tr>
+  <tr><td>2 Relax ramp</td><td>Steps from 12 Hz down to 8 Hz, 3 min each</td><td>16 min</td></tr>
+  <tr><td>3 Explore</td><td>2 min each at 8, 10, 12 and 10 Hz</td><td>9 min</td></tr>
+  <tr><td>4 Live sound</td><td>Fixed 10 Hz; music changes brightness and colour</td><td>20 min</td></tr>
+  <tr><td>5 Soothe</td><td>No flicker: a slow breathing glow from amber to rose</td><td>12 min</td></tr>
+</table>
+
+<h2>License</h2>
+<p>The STL files are free for personal, non-commercial use under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. The firmware is MIT licensed. Share your makes and remixes, and credit Project Cart.</p>
+
+<footer>
+  © 2026 Project Cart · <a href="../../">Home</a> · Contact: <a href="mailto:projectcart.help@gmail.com">projectcart.help@gmail.com</a><br>
+  As an Amazon Associate I earn from qualifying purchases. Not affiliated with or endorsed by Amazon, Anthropic or Gordini. Amazon is a trademark of Amazon.com, Inc. or its affiliates.
+</footer>
+</div>
+</body>
+</html>
